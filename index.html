@@ -14,58 +14,65 @@
 <meta name="apple-mobile-web-app-title" content="장승부동산">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-html,body{margin:0;height:100%;background:#12332E;overflow:hidden}
-body{font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:#16211F}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#EEF2F1;
-  padding:env(safe-area-inset-top) 0 0 0;box-sizing:border-box}
-#splash{position:fixed;inset:0;display:grid;place-items:center;background:#12332E;color:#CFE0DC;transition:opacity .3s}
-#splash img{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 14px}
-#splash.off{opacity:0;pointer-events:none}
-#sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);z-index:9}
+html,body{margin:0;min-height:100%;background:#12332E;color:#CFE0DC;font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+main{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+main img{width:96px;height:96px;border-radius:22px}
+h1{margin:0;font-size:22px;color:#fff}
+p{margin:0;color:#9FB8B2}
+.b{display:block;box-sizing:border-box;width:min(320px,86vw);min-height:50px;line-height:48px;border-radius:12px;font:700 16px/48px inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}
+.pri{background:#4CC2AB;color:#06211C;border:0}
+.sec{background:transparent;color:#CFE0DC;border:1px solid #4B6A64}
+#sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);z-index:9;color:#16211F;text-align:left}
 #sheet.on{display:flex}
 #card{width:min(440px,100%);background:#fff;border-radius:18px 18px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
 @media(min-width:600px){#sheet{align-items:center}#card{border-radius:18px}}
-#card h2{margin:0 0 6px;font-size:19px}
+#card h2{margin:0 0 6px;font-size:19px;color:#16211F}
 #card .row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 #card .row img{width:56px;height:56px;border-radius:13px}
 #card ol{margin:8px 0 14px;padding-left:20px}
 #card li{margin:4px 0}
 #card .btns{display:flex;gap:8px}
-#card button{flex:1;min-height:46px;border-radius:10px;border:1px solid #B9C4C1;background:#fff;font:inherit;font-weight:600;cursor:pointer}
-#card button.pri{background:#0B6B5B;border-color:#0B6B5B;color:#fff}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16211F;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10}
+#card button{flex:1;min-height:46px;border-radius:10px;border:1px solid #B9C4C1;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:#16211F}
+#card button.go{background:#0B6B5B;border-color:#0B6B5B;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16211F;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10;max-width:86vw}
 </style>
 </head>
 <body>
-<div id="splash"><div><img src="icon-192.png" alt=""><div>신장승백이 부동산</div></div></div>
-<iframe id="app" title="신장승백이 부동산" allow="clipboard-read; clipboard-write; fullscreen; geolocation; camera"></iframe>
+<main>
+  <img src="icon-192.png" alt="">
+  <h1>신장승백이 부동산</h1>
+  <p>매물·고객 관리 프로그램</p>
+  <a class="b pri" id="open" href="https://script.google.com/macros/s/AKfycbzrMEl47n6BOlJjnIba_bTlRqIlLcaw46xZpZJ2DnQIBhMZH6W7vuPqHshrD6Qcl1Eu/exec" target="_top">프로그램 열기</a>
+  <button class="b sec" id="inst" type="button">앱으로 설치</button>
+</main>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div id="card">
-  <div class="row"><img src="icon-192.png" alt=""><div><h2 id="shT">앱으로 설치</h2><div id="shSub" style="color:#4B5956">홈 화면·바탕화면에 아이콘이 생깁니다</div></div></div>
+  <div class="row"><img src="icon-192.png" alt=""><div><h2 id="shT">앱으로 설치</h2><div style="color:#4B5956">홈 화면·바탕화면에 아이콘이 생깁니다</div></div></div>
   <div id="shBody"></div>
-  <div class="btns"><button type="button" id="shNo">닫기</button><button type="button" class="pri" id="shGo">설치</button></div>
+  <div class="btns"><button type="button" id="shNo">닫기</button><button type="button" class="go" id="shGo">설치</button></div>
 </div></div>
 <div id="toast"></div>
 <script>
 {
-  const EXEC = 'https://script.google.com/macros/s/AKfycbzrMEl47n6BOlJjnIba_bTlRqIlLcaw46xZpZJ2DnQIBhMZH6W7vuPqHshrD6Qcl1Eu/exec';
+  const EXEC = document.getElementById('open').href;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  // 설치된 앱 아이콘으로 열면 프로그램 주소로 바로 이동 (작은 창에 끼우면 구글이 막는 경우가 있음)
+  if (standalone) { location.replace(EXEC + '?pwa=app'); }
+
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isSamsung = /SamsungBrowser/.test(ua);
+  const isWhale = /Whale\//.test(ua);
   const isKakao = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
   const isMobile = /Android|iPhone|iPad|iPod/.test(ua) || isIOS;
   let deferred = null;
   const wantInstall = /[?&]install=1/.test(location.search) && !standalone;
 
   const $ = id => document.getElementById(id);
-  const app = $('app'), sheet = $('sheet');
-  app.src = EXEC + '?pwa=' + (standalone ? 'app' : 'web');
-  app.addEventListener('load', () => setTimeout(() => $('splash').classList.add('off'), 300));
-  setTimeout(() => $('splash').classList.add('off'), 8000);
+  const sheet = $('sheet');
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (wantInstall) openSheet(); });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (sheet.classList.contains('on')) openSheet(); });
   addEventListener('appinstalled', () => { deferred = null; closeSheet(); toast('설치되었습니다. 홈 화면(바탕화면)의 아이콘으로 여세요.'); });
 
   function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 4000); }
@@ -73,21 +80,22 @@ body{font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;co
   function openSheet() {
     const body = $('shBody'), go = $('shGo');
     go.style.display = '';
-    if (standalone) { toast('이미 앱으로 실행 중입니다.'); return; }
     if (deferred) {
-      body.innerHTML = '<p style="margin:4px 0 14px">아래 <b>설치</b>를 누르면 ' + (isMobile ? '휴대폰 홈 화면' : 'PC 바탕화면·시작 메뉴') + '에 <b>신장승백이 부동산</b> 아이콘이 만들어집니다.</p>';
+      body.innerHTML = '<p style="margin:4px 0 14px;color:#16211F">아래 <b>설치</b>를 누르면 ' + (isMobile ? '휴대폰 홈 화면' : 'PC 바탕화면·시작 메뉴') + '에 <b>신장승백이 부동산</b> 아이콘이 만들어집니다.</p>';
     } else {
       go.style.display = 'none';
       let steps;
-      if (isKakao) steps = ['오른쪽 위(또는 아래) <b>⋮ / 공유</b> 버튼', '<b>다른 브라우저로 열기</b>(크롬·사파리)', '열린 화면에서 다시 <b>앱 설치</b> 버튼'];
+      if (isKakao) steps = ['오른쪽 위(또는 아래) <b>⋮ / 공유</b> 버튼', '<b>다른 브라우저로 열기</b>(크롬·웨일·사파리)', '열린 화면에서 다시 <b>앱으로 설치</b> 버튼'];
       else if (isIOS) steps = ['사파리 아래쪽 <b>공유 버튼(네모에 위 화살표)</b>', '목록을 내려 <b>홈 화면에 추가</b>', '오른쪽 위 <b>추가</b>'];
+      else if (isWhale) steps = ['화면 아래 오른쪽 <b>☰ 메뉴</b>', '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b> (안 보이면 메뉴를 아래로 밀어 보세요)', '<b>추가</b> 또는 <b>설치</b>'];
       else if (isSamsung) steps = ['아래쪽 <b>≡ 메뉴</b>', '<b>현재 페이지 추가 → 홈 화면</b>', '<b>추가</b>'];
       else if (isMobile) steps = ['오른쪽 위 <b>⋮ 메뉴</b>', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>', '<b>설치</b>'];
       else steps = ['주소창 오른쪽 끝의 <b>설치 아이콘(모니터에 아래 화살표)</b>을 누르거나', '오른쪽 위 <b>⋮ 메뉴 → 전송, 저장 및 공유 → 페이지를 앱으로 설치</b>', '<b>설치</b>를 누르면 바탕화면에 아이콘이 생깁니다'];
-      body.innerHTML = '<ol>' + steps.map(s => '<li>' + s + '</li>').join('') + '</ol>';
+      body.innerHTML = '<ol style="color:#16211F">' + steps.map(s => '<li>' + s + '</li>').join('') + '</ol>';
     }
     sheet.classList.add('on');
   }
+  $('inst').onclick = openSheet;
   $('shNo').onclick = closeSheet;
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   $('shGo').onclick = async () => {
@@ -97,15 +105,7 @@ body{font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;co
     deferred = null; closeSheet();
     if (r && r.outcome !== 'accepted') toast('설치를 취소했습니다.');
   };
-
-  // 프로그램 안의 [앱 설치] 버튼에서 오는 신호
-  addEventListener('message', e => {
-    const d = e.data;
-    if (d && d.jsPwa === 'install') openSheet();
-  });
-
-  // 직접 주소로 들어와 ?install=1 이면 설치 창을 바로 띄움
-  if (wantInstall) setTimeout(() => { if (!sheet.classList.contains('on')) openSheet(); }, 1500);
+  if (wantInstall) setTimeout(openSheet, 600);
 }
 </script>
 </body>
