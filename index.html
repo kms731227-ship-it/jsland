@@ -56,7 +56,11 @@ p{margin:0;color:#9FB8B2}
   const EXEC = document.getElementById('open').href;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   // 설치된 앱 아이콘으로 열면 프로그램 주소로 바로 이동 (작은 창에 끼우면 구글이 막는 경우가 있음)
+  // 설치 안내(?install=1)로 들어온 경우만 이 화면을 보여 주고, 그 밖에는(홈 화면 바로가기 포함) 프로그램으로 바로 이동
+  const asked = /[?&]install=1/.test(location.search);
   if (standalone) { location.replace(EXEC + '?pwa=app'); }
+  else if (!asked) { location.replace(EXEC); }
+  else { try { history.replaceState(null, '', location.pathname); } catch (e) {} } // 여기서 만든 바로가기가 주소 끝의 ?install=1 없이 저장되게
 
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -65,7 +69,7 @@ p{margin:0;color:#9FB8B2}
   const isKakao = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
   const isMobile = /Android|iPhone|iPad|iPod/.test(ua) || isIOS;
   let deferred = null;
-  const wantInstall = /[?&]install=1/.test(location.search) && !standalone;
+  const wantInstall = asked && !standalone;
 
   const $ = id => document.getElementById(id);
   const sheet = $('sheet');
